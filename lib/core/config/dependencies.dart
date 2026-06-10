@@ -10,4 +10,8 @@ Future<void> _setupDependencies() async {
 Future<void> get _core async {
   sl.registerLazySingleton<Client>(() => Client());
   sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(client: sl()));
+
+  // Blocs
+  sl.registerFactory(() => NavigationBloc());
 }
+
